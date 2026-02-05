@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: #000; font-family: 'Georgia', serif; }
+        .background { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1534445867742-43195f401962?q=80&w=1920&auto=format&fit=crop'); background-size: cover; background-position: center; z-index: -1; transition: 1s; }
+        .container { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; text-align: center; color: white; padding: 20px; }
+        
+        .card { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(15px); padding: 40px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 0 50px rgba(0,0,0,0.5); }
+        
+        h1 { font-size: 2.5rem; margin-bottom: 30px; font-style: italic; }
+        .btn-group { display: flex; gap: 20px; justify-content: center; }
+        
+        button { padding: 15px 40px; font-size: 1.2rem; border: none; border-radius: 50px; cursor: pointer; transition: 0.3s; font-family: 'Georgia', serif; }
+        .yes-btn { background: #ff4d6d; color: white; box-shadow: 0 0 20px #ff4d6d; }
+        .yes-btn:hover { transform: scale(1.1); background: #ff758f; }
+
+        #reveal-section { display: none; opacity: 0; transition: 2s; }
+        .location-text { color: #ffd700; font-size: 1.8rem; margin-top: 20px; text-shadow: 0 0 10px rgba(255,215,0,0.5); }
+        
+        /* Floating Note */
+        .instruction { position: absolute; bottom: 20px; font-size: 0.8rem; opacity: 0.6; }
+    </style>
+</head>
+<body>
+
+    <div class="background"></div>
+
+    <div class="container">
+        <div id="question-section" class="card">
+            <h1>Will you be my Valentine?</h1>
+            <div class="btn-group">
+                <button class="yes-btn" onclick="celebrate()">Yes</button>
+                <button class="yes-btn" onclick="celebrate()">Yes</button>
+            </div>
+            <p class="instruction">Click an option to answer</p>
+        </div>
+
+        <div id="reveal-section" class="card">
+            <h1>I'll see you in...</h1>
+            <h2 class="location-text">Lake Como, Italy</h2>
+            <p>A table is waiting for us at:</p>
+            <h3 style="color: #fff;">Terrazza Gualtiero Marchesi</h3>
+            <p style="font-size: 0.9rem; font-style: italic;">Pack your bags, jagiya.</p>
+        </div>
+    </div>
+
+    <audio id="jazz-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function celebrate() {
+            const music = document.getElementById('jazz-music');
+            const qSection = document.getElementById('question-section');
+            const rSection = document.getElementById('reveal-section');
+            
+            music.play();
+            
+            qSection.style.display = 'none';
+            rSection.style.display = 'block';
+            setTimeout(() => {
+                rSection.style.opacity = '1';
+            }, 100);
+
+            // Add hearts
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'absolute';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = '20px';
+            heart.style.transition = '5s';
+            heart.style.opacity = '1';
+            heart.style.pointerEvents = 'none';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.style.transform = `translateY(-110vh) rotate(${Math.random() * 360}deg)`;
+                heart.style.opacity = '0';
+            }, 100);
+
+            setTimeout(() => heart.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
